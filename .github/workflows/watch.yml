@@ -26,11 +26,11 @@ jobs:
 
       - name: 探测节点状态
         env:
-          CRANE_EMAIL: ${{ secrets.CRANE_EMAIL }}
-          CRANE_PASSWORD: ${{ secrets.CRANE_PASSWORD }}
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-          TG_THREAD_ID: ${{ secrets.TG_THREAD_ID }}
+          CRANE_EMAIL: ${{ github.event.client_payload.CRANE_EMAIL || secrets.CRANE_EMAIL }}
+          CRANE_PASSWORD: ${{ github.event.client_payload.CRANE_PASSWORD || secrets.CRANE_PASSWORD }}
+          TG_BOT_TOKEN: ${{ github.event.client_payload.TG_BOT_TOKEN || secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ github.event.client_payload.TG_CHAT_ID || secrets.TG_CHAT_ID }}
+          TG_THREAD_ID: ${{ github.event.client_payload.TG_THREAD_ID || secrets.TG_THREAD_ID }}
           INPUT_SOURCE: ${{ github.event.inputs.source }}
         run: python3 watch.py
 
