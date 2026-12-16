@@ -95,13 +95,17 @@ def main():
     prev = {}
     try: prev = json.load(open(STATE))
     except Exception: pass
+    now = datetime.now(BJ).isoformat(timespec="seconds")
 
     tok = login()
     if not tok:
-        log("login FAILED"); return
+        log("login FAILED (no token) -> write marker state")
+        json.dump({"status": "err_login", "ts": now, "prev": prev.get("status")}, open(STATE, "w"))
+        if SOURCE == "manual":
+            tg("⚠️ CraneCloud 监控腿登录失败(凭据未到位?)，本腿暂不工作")
+        return
     status = app_status(tok)
     log("app running =", status, "src =", SOURCE)
-    now = datetime.now(BJ).isoformat(timespec="seconds")
     new = {"status": status, "ts": now}
 
     if status == "running":
